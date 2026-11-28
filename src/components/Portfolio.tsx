@@ -71,7 +71,7 @@ const MatrixRain = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-[100] w-full h-full pointer-events-none"
+      className="fixed inset-0 z-100 w-full h-full pointer-events-none"
     />
   );
 };
@@ -583,10 +583,10 @@ export default function Portfolio() {
 
 
   return (
-    <div className="min-h-screen w-full bg-[var(--background)] text-[var(--foreground)] selection:bg-indigo-500/30 selection:text-indigo-200 relative overflow-hidden">
+    <div className="min-h-screen w-full bg-(--background) text-(--foreground) selection:bg-indigo-500/30 selection:text-indigo-200 relative overflow-hidden">
       {isLoading && (
-        <div className={`workspace-loader fixed inset-0 z-[9999] flex flex-col items-center justify-center transition-all duration-500 overflow-hidden ${
-          isLightMode ? 'bg-slate-50 text-slate-900' : 'bg-[#030712] text-white'
+        <div className={`workspace-loader fixed inset-0 z-9999 flex flex-col items-center justify-center transition-all duration-500 overflow-hidden ${
+          isLightMode ? 'bg-slate-50 text-slate-900' : 'bg-cyber-dark text-white'
         } ${fadeLoading ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100'}`}>
           <div className="cyber-grid absolute inset-0 opacity-30 pointer-events-none" />
           
@@ -607,11 +607,11 @@ export default function Portfolio() {
               <div className="absolute w-36 h-36 border-2 border-r-pink-500 border-l-indigo-400 border-t-transparent border-b-transparent rounded-full animate-spin" style={{ animationDuration: '3s', animationDirection: 'reverse' }} />
               
               {/* Center Glow Core */}
-              <div className="absolute w-28 h-28 bg-gradient-to-tr from-indigo-600/20 via-cyan-500/20 to-pink-500/20 rounded-full blur-lg animate-pulse" />
+              <div className="absolute w-28 h-28 bg-linear-to-tr from-indigo-600/20 via-cyan-500/20 to-pink-500/20 rounded-full blur-lg animate-pulse" />
               
               {/* Core Telemetry Text */}
               <div className="relative z-10 flex flex-col items-center justify-center space-y-1">
-                <span className="text-4xl font-extrabold tracking-tighter font-outfit text-gradient bg-gradient-to-r from-indigo-500 via-cyan-400 to-pink-500 bg-clip-text text-transparent drop-shadow-md">
+                <span className="text-4xl font-extrabold tracking-tighter font-outfit text-gradient bg-linear-to-r from-indigo-500 via-cyan-400 to-pink-500 bg-clip-text text-transparent drop-shadow-md">
                   {loadingProgress}%
                 </span>
                 <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-indigo-500 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20">
@@ -643,9 +643,9 @@ export default function Portfolio() {
 
               {/* Progress Bar Container */}
               <div className="space-y-1.5">
-                <div className={`w-full border rounded-full h-2 overflow-hidden p-[1px] ${isLightMode ? 'bg-slate-100 border-slate-200' : 'bg-white/5 border-white/10'}`}>
+                <div className={`w-full border rounded-full h-2 overflow-hidden p-px ${isLightMode ? 'bg-slate-100 border-slate-200' : 'bg-white/5 border-white/10'}`}>
                   <div 
-                    className="bg-gradient-to-r from-indigo-600 via-cyan-400 to-pink-500 h-full rounded-full transition-all duration-300 ease-out shadow-[0_0_15px_rgba(99,102,241,0.6)] relative" 
+                    className="bg-linear-to-r from-indigo-600 via-cyan-400 to-pink-500 h-full rounded-full transition-all duration-300 ease-out shadow-[0_0_15px_rgba(99,102,241,0.6)] relative"
                     style={{ width: `${loadingProgress}%` }}
                   >
                     <div className="absolute right-0 top-0 bottom-0 w-2 bg-white rounded-full animate-pulse" />
@@ -660,7 +660,7 @@ export default function Portfolio() {
 
               {/* Dynamic Status Log Line */}
               <div className={`p-2.5 rounded-xl border font-mono text-[11px] flex items-center justify-center transition-colors ${
-                isLightMode ? 'bg-slate-50 border-slate-200 text-indigo-600' : 'bg-[#030712]/70 border-white/5 text-cyan-400'
+                isLightMode ? 'bg-slate-50 border-slate-200 text-indigo-600' : 'bg-cyber-dark/70 border-white/5 text-cyan-400'
               }`}>
                 <span className="truncate">{loadingStatus}</span>
               </div>
@@ -670,7 +670,7 @@ export default function Portfolio() {
                 <div className={`relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 font-mono ${
                   isLightMode
                     ? 'bg-indigo-50/80 border-indigo-200 text-indigo-700'
-                    : 'bg-indigo-500/[0.08] border-indigo-400/20 text-indigo-300'
+                    : 'bg-indigo-500/8 border-indigo-400/20 text-indigo-300'
                 }`}>
                   <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_7px_rgba(52,211,153,0.9)]" aria-hidden="true" />
                   <span className={`grid h-7 w-7 place-items-center rounded-lg border ${
@@ -684,7 +684,7 @@ export default function Portfolio() {
                 <div className={`relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 font-mono ${
                   isLightMode
                     ? 'bg-cyan-50/80 border-cyan-200 text-cyan-700'
-                    : 'bg-cyan-500/[0.08] border-cyan-400/20 text-cyan-300'
+                    : 'bg-cyan-500/8 border-cyan-400/20 text-cyan-300'
                 }`}>
                   <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_7px_rgba(52,211,153,0.9)]" aria-hidden="true" />
                   <span className={`grid h-7 w-7 place-items-center rounded-lg border ${
@@ -698,7 +698,7 @@ export default function Portfolio() {
                 <div className={`relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 font-mono ${
                   isLightMode
                     ? 'bg-pink-50/80 border-pink-200 text-pink-700'
-                    : 'bg-pink-500/[0.08] border-pink-400/20 text-pink-300'
+                    : 'bg-pink-500/8 border-pink-400/20 text-pink-300'
                 }`}>
                   <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_7px_rgba(52,211,153,0.9)]" aria-hidden="true" />
                   <span className={`grid h-7 w-7 place-items-center rounded-lg border ${
@@ -726,7 +726,7 @@ export default function Portfolio() {
       {/* Interacting Canvas */}
       <canvas
         ref={canvasRef}
-        className="fixed inset-0 pointer-events-none z-[2]"
+        className="fixed inset-0 pointer-events-none z-2"
         style={{ opacity: 0.85 }}
       />
       
@@ -734,7 +734,7 @@ export default function Portfolio() {
       <div className={`telemetry-bar fixed top-0 left-0 right-0 z-50 text-[10px] font-mono py-1.5 px-4 hidden md:flex items-center justify-between transition-colors duration-300 select-none ${
         isLightMode 
           ? 'bg-slate-100/90 backdrop-blur-md border-b border-slate-200 text-slate-600' 
-          : 'bg-[#030712]/90 backdrop-blur-md border-b border-white/[0.06] text-gray-400'
+          : 'bg-cyber-dark/90 backdrop-blur-md border-b border-white/6 text-gray-400'
       }`}>
         <div className="flex items-center space-x-4">
           <div className="flex items-center gap-1.5 text-emerald-500 font-bold">
@@ -792,7 +792,7 @@ export default function Portfolio() {
       {/* Navigation Bar */}
       <nav className={`fixed top-0 md:top-7 left-0 right-0 z-40 transition-all duration-500 ${
         isScrolled 
-          ? 'bg-[var(--background)]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-2xl py-3' 
+          ? 'bg-(--background)/85 backdrop-blur-xl border-b border-white/8 shadow-2xl py-3'
           : 'bg-transparent py-4'
       }`}>
         <div className="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
@@ -800,7 +800,7 @@ export default function Portfolio() {
             onClick={() => scrollToSection('home')}
             className="text-white font-extrabold text-xl tracking-widest hover:opacity-85 transition-opacity flex items-center gap-2 group"
           >
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-indigo-400 font-outfit font-extrabold text-xl tracking-widest text-glow">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 via-cyan-400 to-indigo-400 font-outfit font-extrabold text-xl tracking-widest text-glow">
               DON NETO
             </span>
           </button>
@@ -824,7 +824,7 @@ export default function Portfolio() {
                 className={`text-xs px-3.5 py-2 rounded-full font-semibold transition-all duration-300 relative ${
                   activeSection === item.id 
                     ? 'text-white bg-indigo-500/20 border border-indigo-500/40 shadow-[0_0_12px_rgba(99,102,241,0.25)]' 
-                    : 'text-gray-400 hover:text-white hover:bg-white/[0.04]'
+                    : 'text-gray-400 hover:text-white hover:bg-white/4'
                 }`}
               >
                 {item.label}
@@ -832,7 +832,7 @@ export default function Portfolio() {
             ))}
             <button
               onClick={() => setIsLightMode(!isLightMode)}
-              className="text-indigo-400 hover:text-white p-2 rounded-full hover:bg-white/[0.04] border border-transparent hover:border-white/[0.08] transition-all ml-2"
+              className="text-indigo-400 hover:text-white p-2 rounded-full hover:bg-white/4 border border-transparent hover:border-white/8 transition-all ml-2"
               aria-label="Toggle Theme"
               title="Toggle Light/Dark Theme"
             >
@@ -840,7 +840,7 @@ export default function Portfolio() {
             </button>
             <button
               onClick={() => setIsTerminalOpen(true)}
-              className="text-indigo-400 hover:text-white p-2 rounded-full hover:bg-white/[0.04] border border-transparent hover:border-white/[0.08] transition-all ml-1"
+              className="text-indigo-400 hover:text-white p-2 rounded-full hover:bg-white/4 border border-transparent hover:border-white/8 transition-all ml-1"
               aria-label="Developer Console"
               title="Open Terminal Console"
             >
@@ -852,21 +852,21 @@ export default function Portfolio() {
           <div className="lg:hidden flex items-center gap-1.5 shrink-0">
             <button
               onClick={() => setIsLightMode(!isLightMode)}
-              className="text-indigo-400 w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition-colors"
+              className="text-indigo-400 w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
               aria-label="Toggle Theme"
             >
               <i className={`fa-solid ${isLightMode ? 'fa-moon' : 'fa-sun'} text-xs`}></i>
             </button>
             <button
               onClick={() => setIsTerminalOpen(true)}
-              className="text-indigo-400 w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition-colors"
+              className="text-indigo-400 w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
               aria-label="Developer Console"
             >
               <i className="fa-solid fa-terminal text-xs"></i>
             </button>
             <button 
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-white w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition-colors"
+              className="text-white w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
               aria-label="Toggle menu"
             >
               <svg className={`w-4.5 h-4.5 transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -884,21 +884,21 @@ export default function Portfolio() {
       {/* Mobile/Tablet Menu — Full-screen Overlay Drawer */}
       {isMobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-[60]"
+          className="lg:hidden fixed inset-0 z-60"
           aria-modal="true"
           onClick={() => setIsMobileMenuOpen(false)}
         >
-          {/* Slide-in Panel — stops click propagation, backdrop-blur blurs real page content */}
+          {/* Slide-in Panel — stops click propagation, backdrop-blur-sm blurs real page content */}
           <div
-            className="mobile-drawer-panel absolute top-0 left-0 right-0 backdrop-blur-2xl border-b border-white/[0.08] shadow-2xl animate-slide-down"
+            className="mobile-drawer-panel absolute top-0 left-0 right-0 backdrop-blur-2xl border-b border-white/8 shadow-2xl animate-slide-down"
             onClick={e => e.stopPropagation()}
           >
             {/* Panel Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.06]">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-indigo-400 font-outfit font-extrabold text-xl tracking-widest">DON NETO</span>
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/6">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 via-cyan-400 to-indigo-400 font-outfit font-extrabold text-xl tracking-widest">DON NETO</span>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="text-gray-400 hover:text-white p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] transition-colors"
+                className="text-gray-400 hover:text-white p-2 rounded-xl bg-white/4 border border-white/8 transition-colors"
                 aria-label="Close menu"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -928,7 +928,7 @@ export default function Portfolio() {
                   className={`flex items-center gap-3 w-full text-left px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
                     activeSection === item.id 
                       ? 'bg-indigo-600/15 border border-indigo-500/30 text-indigo-400' 
-                      : 'text-gray-300 hover:text-white hover:bg-white/[0.05]'
+                      : 'text-gray-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <i className={`fa-solid ${item.icon} w-4 text-center text-xs ${activeSection === item.id ? 'text-indigo-400' : 'text-gray-500'}`}></i>
@@ -967,7 +967,7 @@ export default function Portfolio() {
             </h1>
             
             <h2 className="text-lg sm:text-2xl font-bold text-gray-300 min-h-[45px] font-outfit">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-pink-400">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 via-cyan-400 to-pink-400">
                 <Typewriter
                   words={[
                     "Full-Stack Software Engineer 💻",
@@ -991,19 +991,19 @@ export default function Portfolio() {
 
             {/* Key Metrics Banner */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full my-2">
-              <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md text-center">
+              <div className="p-3.5 rounded-2xl bg-white/3 border border-white/8 backdrop-blur-md text-center">
                 <div className="text-2xl font-black text-indigo-400 font-mono tracking-tight">3.80</div>
                 <div className="text-[10px] text-gray-400 uppercase font-bold tracking-wider mt-0.5">GPA CS UNHAS</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md text-center">
+              <div className="p-3.5 rounded-2xl bg-white/3 border border-white/8 backdrop-blur-md text-center">
                 <div className="text-2xl font-black text-cyan-400 font-mono tracking-tight">15+ Apps</div>
                 <div className="text-[10px] text-gray-400 uppercase font-bold tracking-wider mt-0.5">Built & Deployed</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md text-center">
+              <div className="p-3.5 rounded-2xl bg-white/3 border border-white/8 backdrop-blur-md text-center">
                 <div className="text-2xl font-black text-emerald-400 font-mono tracking-tight">1st Place</div>
                 <div className="text-[10px] text-gray-400 uppercase font-bold tracking-wider mt-0.5">Pragyan CTF '25</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md text-center">
+              <div className="p-3.5 rounded-2xl bg-white/3 border border-white/8 backdrop-blur-md text-center">
                 <div className="text-2xl font-black text-pink-400 font-mono tracking-tight">Finalist</div>
                 <div className="text-[10px] text-gray-400 uppercase font-bold tracking-wider mt-0.5">GEMASTIK XVIII</div>
               </div>
@@ -1058,7 +1058,7 @@ export default function Portfolio() {
               {/* Centered Profile Avatar Badge */}
               <div className="relative z-10 flex flex-col items-center space-y-3 pointer-events-none">
                 <div className="relative">
-                  <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-pink-500 opacity-60 blur-md animate-pulse"></div>
+                  <div className="absolute -inset-2 rounded-full bg-linear-to-r from-indigo-500 via-cyan-400 to-pink-500 opacity-60 blur-md animate-pulse"></div>
                   <picture>
                     <source srcSet="/assets/profile.webp" type="image/webp" />
                     <img
@@ -1074,8 +1074,8 @@ export default function Portfolio() {
                 </div>
                 <div className={`border rounded-full px-4 py-1.5 backdrop-blur-md flex items-center gap-2 transition-all duration-300 ${
                   isLightMode
-                    ? 'bg-white/90 border-indigo-500/30 text-slate-800 shadow-sm'
-                    : 'bg-[#030712]/90 border-cyan-500/40 text-white'
+                    ? 'bg-white/90 border-indigo-500/30 text-slate-800 shadow-xs'
+                    : 'bg-cyber-dark/90 border-cyan-500/40 text-white'
                 }`}>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                   <span className={`text-[11px] font-mono font-bold tracking-wider ${isLightMode ? 'text-slate-800' : 'text-white'}`}>
@@ -1110,10 +1110,10 @@ export default function Portfolio() {
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400">[PROFILE_SUMMARY]</span>
-                <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">
+                <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit text-transparent bg-clip-text bg-linear-to-r from-white to-gray-400">
                   About Me
                 </h2>
-                <div className="w-16 h-1.5 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full"></div>
+                <div className="w-16 h-1.5 bg-linear-to-r from-indigo-500 to-cyan-500 rounded-full"></div>
               </div>
               
               <div className="space-y-4.5 text-gray-400 text-base leading-relaxed font-medium">
@@ -1130,15 +1130,15 @@ export default function Portfolio() {
               
               {/* Quick statistics styled nicely */}
               <div className="grid grid-cols-3 gap-4 pt-4">
-                <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.05] text-center shadow-md shadow-black/25">
+                <div className="p-5 rounded-2xl bg-white/2 border border-white/5 text-center shadow-md shadow-black/25">
                   <span className="block text-3xl font-black text-indigo-400 tracking-tight font-outfit">3.80</span>
                   <span className="text-[10px] uppercase text-gray-400 tracking-wider font-bold block mt-1">GPA Score</span>
                 </div>
-                <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.05] text-center shadow-md shadow-black/25">
+                <div className="p-5 rounded-2xl bg-white/2 border border-white/5 text-center shadow-md shadow-black/25">
                   <span className="block text-3xl font-black text-cyan-400 tracking-tight font-outfit">15+</span>
                   <span className="text-[10px] uppercase text-gray-400 tracking-wider font-bold block mt-1">Apps & Projects</span>
                 </div>
-                <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.05] text-center shadow-md shadow-black/25">
+                <div className="p-5 rounded-2xl bg-white/2 border border-white/5 text-center shadow-md shadow-black/25">
                   <span className="block text-3xl font-black text-pink-400 tracking-tight font-outfit">3+</span>
                   <span className="text-[10px] uppercase text-gray-400 tracking-wider font-bold block mt-1">TA & Interns</span>
                 </div>
@@ -1172,10 +1172,10 @@ export default function Portfolio() {
           <div className="space-y-12">
             <div className="text-center space-y-3">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400 text-glow">[CAPABILITIES]</span>
-              <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">
+              <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit text-transparent bg-clip-text bg-linear-to-r from-white to-gray-400">
                 Services & Custom Solutions
               </h2>
-              <div className="w-16 h-1.5 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
+              <div className="w-16 h-1.5 bg-linear-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
               <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto pt-2 leading-relaxed">
                 Custom software engineering and business digitization solutions to optimize your workflows.
               </p>
@@ -1208,7 +1208,7 @@ export default function Portfolio() {
                   glow: "cyber-card-glow-green"
                 }
               ].map((service, sIdx) => (
-                <div key={sIdx} className={`cyber-card p-6 sm:p-8 rounded-3xl border border-white/[0.05] hover:border-white/10 shadow-lg shadow-black/20 ${service.glow}`}>
+                <div key={sIdx} className={`cyber-card p-6 sm:p-8 rounded-3xl border border-white/5 hover:border-white/10 shadow-lg shadow-black/20 ${service.glow}`}>
                   <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-xl text-white mb-6">
                     <i className={service.icon}></i>
                   </div>
@@ -1238,14 +1238,14 @@ export default function Portfolio() {
             <div className="text-center space-y-3">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400 text-glow">[TECHNICAL_STACK]</span>
               <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit">Skills & Core Stack</h2>
-              <div className="w-16 h-1.5 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
+              <div className="w-16 h-1.5 bg-linear-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
             </div>
 
             {/* SVG Interactive Skills Network Graph */}
-            <div className="cyber-card p-6 sm:p-8 rounded-3xl border border-white/[0.04] bg-[#070b13]/60 backdrop-blur-xl relative overflow-hidden flex flex-col items-center">
+            <div className="cyber-card p-6 sm:p-8 rounded-3xl border border-white/4 bg-[#070b13]/60 backdrop-blur-xl relative overflow-hidden flex flex-col items-center">
               
               {/* Category Tab buttons */}
-              <div className="flex flex-wrap gap-2 justify-center mb-8 w-full border-b border-white/[0.06] pb-4 z-10">
+              <div className="flex flex-wrap gap-2 justify-center mb-8 w-full border-b border-white/6 pb-4 z-10">
                 {[
                   { label: "Programming", icon: "fa-solid fa-code" },
                   { label: "Web & Backend", icon: "fa-solid fa-server" },
@@ -1258,7 +1258,7 @@ export default function Portfolio() {
                     className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all border ${
                       activeSkillTab === idx 
                         ? "bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/20" 
-                        : "bg-white/[0.02] border-white/[0.06] text-gray-400 hover:text-white hover:bg-white/[0.04]"
+                        : "bg-white/2 border-white/6 text-gray-400 hover:text-white hover:bg-white/4"
                     }`}
                   >
                     <i className={tab.icon}></i>
@@ -1294,7 +1294,7 @@ export default function Portfolio() {
 
                 {/* Central Category Node */}
                 <div className="absolute left-1/2 top-[120px] -translate-x-1/2 -translate-y-1/2 z-10">
-                  <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-500 p-[2px] shadow-lg shadow-indigo-600/30 animate-pulse">
+                  <div className="w-24 h-24 rounded-full bg-linear-to-tr from-indigo-600 to-cyan-500 p-[2px] shadow-lg shadow-indigo-600/30 animate-pulse">
                     <div className="w-full h-full rounded-full bg-[#070b13] flex flex-col items-center justify-center text-center p-2">
                       <span className="text-[10px] font-black text-indigo-300 uppercase tracking-wider font-mono">Core Hub</span>
                       <span className="text-[11px] font-extrabold text-white leading-tight font-outfit mt-0.5">
@@ -1343,7 +1343,7 @@ export default function Portfolio() {
                   ][activeSkillTab][4] }
                 ].map((node, nIdx) => (
                   <div key={nIdx} className={`absolute ${node.x} z-10 group`}>
-                    <div className="px-3.5 py-2 rounded-xl bg-[#090e18]/90 border border-white/[0.08] shadow-md group-hover:border-indigo-400 group-hover:shadow-[0_0_15px_rgba(99,102,241,0.25)] transition-all duration-300 flex items-center justify-center min-w-[80px]">
+                    <div className="px-3.5 py-2 rounded-xl bg-[#090e18]/90 border border-white/8 shadow-md group-hover:border-indigo-400 group-hover:shadow-[0_0_15px_rgba(99,102,241,0.25)] transition-all duration-300 flex items-center justify-center min-w-[80px]">
                       <span className="text-[10px] font-bold text-white group-hover:text-indigo-300 transition-colors font-mono">{node.skill}</span>
                     </div>
                   </div>
@@ -1378,7 +1378,7 @@ export default function Portfolio() {
                   accent: "text-emerald-400 border-emerald-500/20 bg-emerald-500/5"
                 }
               ].map((stack, idx) => (
-                <div key={idx} className="cyber-card p-6 rounded-3xl border border-white/[0.05] hover:border-white/10 shadow-md">
+                <div key={idx} className="cyber-card p-6 rounded-3xl border border-white/5 hover:border-white/10 shadow-md">
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-lg">
                       <i className={stack.icon}></i>
@@ -1392,9 +1392,9 @@ export default function Portfolio() {
                           <span>{skill}</span>
                           <span className="text-gray-400 font-bold">{(95 - sIdx * 5)}%</span>
                         </div>
-                        <div className="w-full bg-white/[0.04] rounded-full h-1.5 overflow-hidden">
+                        <div className="w-full bg-white/4 rounded-full h-1.5 overflow-hidden">
                           <div 
-                            className="bg-gradient-to-r from-indigo-500 to-cyan-400 h-full rounded-full fill-bar-animate animate-pulse"
+                            className="bg-linear-to-r from-indigo-500 to-cyan-400 h-full rounded-full fill-bar-animate animate-pulse"
                             style={{ width: `${95 - sIdx * 5}%` }}
                           ></div>
                         </div>
@@ -1416,7 +1416,7 @@ export default function Portfolio() {
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {["Data Structures & Algorithms", "Web Development", "Mobile Application Development", "Machine Learning", "Data Science", "Natural Language Processing", "Cybersecurity", "Software Project Management"].map((course, cIdx) => (
-                    <span key={cIdx} className="px-3.5 py-1.5 text-xs font-semibold bg-white/[0.03] border border-white/[0.06] rounded-xl text-gray-300 hover:border-indigo-500/30 transition-colors duration-300">
+                    <span key={cIdx} className="px-3.5 py-1.5 text-xs font-semibold bg-white/3 border border-white/6 rounded-xl text-gray-300 hover:border-indigo-500/30 transition-colors duration-300">
                       {course}
                     </span>
                   ))}
@@ -1448,7 +1448,7 @@ export default function Portfolio() {
             <div className="text-center space-y-3">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400 text-glow">[FEATURED_PROJECTS]</span>
               <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit">Featured Projects</h2>
-              <div className="w-16 h-1.5 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
+              <div className="w-16 h-1.5 bg-linear-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
               <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto pt-2 leading-relaxed">
                 Click "View Details" to interact with live dashboard mockups and check system architectures.
               </p>
@@ -1458,7 +1458,7 @@ export default function Portfolio() {
               {projects.map((project) => (
                 <div 
                   key={project.id} 
-                  className="cyber-card rounded-3xl overflow-hidden group flex flex-col justify-between border border-white/[0.04] shadow-lg transition-transform duration-300 ease-out"
+                  className="cyber-card rounded-3xl overflow-hidden group flex flex-col justify-between border border-white/4 shadow-lg transition-transform duration-300 ease-out"
                   onMouseMove={(e) => {
                     const card = e.currentTarget;
                     const rect = card.getBoundingClientRect();
@@ -1476,18 +1476,18 @@ export default function Portfolio() {
                   }}
                 >
                   <div>
-                    <div className="relative h-48 bg-gradient-to-br from-indigo-950 via-[#0a0f1d] to-[#030712] flex items-center justify-center border-b border-white/[0.05] overflow-hidden">
+                    <div className="relative h-48 bg-linear-to-br from-indigo-950 via-[#0a0f1d] to-cyber-dark flex items-center justify-center border-b border-white/5 overflow-hidden">
                       <div className="absolute inset-0 bg-cover bg-center opacity-25 group-hover:scale-110 transition-transform duration-700"></div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-transparent"></div>
+                      <div className="absolute inset-0 bg-linear-to-t from-cyber-dark via-transparent to-transparent"></div>
                       
-                      <div className={`w-32 h-32 rounded-full absolute bg-gradient-to-tr ${project.color} filter blur-2xl opacity-35 animate-float-slow`}></div>
+                      <div className={`w-32 h-32 rounded-full absolute bg-linear-to-tr ${project.color} filter blur-2xl opacity-35 animate-float-slow`}></div>
                       
                       <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-3xl text-white relative z-10 shadow-2xl">
                         <i className={project.image}></i>
                       </div>
                       
                       <div className="absolute top-4 right-4">
-                        <Badge variant="default" className="bg-white/[0.08] border-white/10 backdrop-blur-md uppercase tracking-wider text-[10px]">
+                        <Badge variant="default" className="bg-white/8 border-white/10 backdrop-blur-md uppercase tracking-wider text-[10px]">
                           {project.status}
                         </Badge>
                       </div>
@@ -1580,16 +1580,16 @@ export default function Portfolio() {
             
             {/* Work Experiences */}
             <div className="lg:col-span-6 space-y-8">
-              <h2 className="text-2xl font-black text-white font-outfit border-b border-white/[0.08] pb-3 flex items-center gap-3">
+              <h2 className="text-2xl font-black text-white font-outfit border-b border-white/8 pb-3 flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-base text-indigo-400">
                   <i className="fa-solid fa-briefcase"></i>
                 </div>
                 Work Experience
               </h2>
-              <div className="relative border-l border-white/[0.08] ml-4 space-y-10 pt-2">
+              <div className="relative border-l border-white/8 ml-4 space-y-10 pt-2">
                 {workExperience.map((exp, index) => (
                   <div key={index} className="relative pl-6 group">
-                    <div className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-indigo-500 shadow-glow transition-transform duration-300 group-hover:scale-125"></div>
+                    <div className="absolute left-[-5px] top-1.5 w-2.5 h-2.5 rounded-full bg-indigo-500 shadow-glow transition-transform duration-300 group-hover:scale-125"></div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">{exp.period}</span>
                       <h3 className="text-lg font-bold text-white font-outfit leading-snug">{exp.role}</h3>
@@ -1607,16 +1607,16 @@ export default function Portfolio() {
 
             {/* Organization Experiences */}
             <div className="lg:col-span-6 space-y-8">
-              <h2 className="text-2xl font-black text-white font-outfit border-b border-white/[0.08] pb-3 flex items-center gap-3">
+              <h2 className="text-2xl font-black text-white font-outfit border-b border-white/8 pb-3 flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-base text-cyan-400">
                   <i className="fa-solid fa-users"></i>
                 </div>
                 Organization Experience
               </h2>
-              <div className="relative border-l border-white/[0.08] ml-4 space-y-10 pt-2">
+              <div className="relative border-l border-white/8 ml-4 space-y-10 pt-2">
                 {orgExperience.map((exp, index) => (
                   <div key={index} className="relative pl-6 group">
-                    <div className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-glow transition-transform duration-300 group-hover:scale-125"></div>
+                    <div className="absolute left-[-5px] top-1.5 w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-glow transition-transform duration-300 group-hover:scale-125"></div>
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">{exp.period}</span>
                       <h3 className="text-lg font-bold text-white font-outfit leading-snug">{exp.role}</h3>
@@ -1641,18 +1641,18 @@ export default function Portfolio() {
             <div className="text-center space-y-3">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400 text-glow">[ACHIEVEMENTS_INDEX]</span>
               <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit">Competitions & Achievements</h2>
-              <div className="w-16 h-1.5 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
+              <div className="w-16 h-1.5 bg-linear-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {achievements.map((award, index) => (
-                <div key={index} className="cyber-card p-6 rounded-3xl border border-white/[0.04] hover:border-white/10 flex flex-col justify-between space-y-4 shadow-lg">
+                <div key={index} className="cyber-card p-6 rounded-3xl border border-white/4 hover:border-white/10 flex flex-col justify-between space-y-4 shadow-lg">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-lg">
                         <i className={award.icon}></i>
                       </div>
-                      <span className="text-[10px] font-bold bg-white/[0.05] border border-white/[0.08] text-indigo-300 px-3 py-1 rounded-full">
+                      <span className="text-[10px] font-bold bg-white/5 border border-white/8 text-indigo-300 px-3 py-1 rounded-full">
                         {award.date}
                       </span>
                     </div>
@@ -1672,11 +1672,11 @@ export default function Portfolio() {
             <div className="text-center space-y-3">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400 text-glow">[DEVELOPER_ACTIVITY]</span>
               <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit">GitHub Activity</h2>
-              <div className="w-16 h-1.5 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
+              <div className="w-16 h-1.5 bg-linear-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
             </div>
             
             <div className="flex justify-center">
-              <div className="cyber-card p-6 sm:p-8 rounded-3xl w-full max-w-4xl border border-white/[0.04] overflow-x-auto shadow-xl">
+              <div className="cyber-card p-6 sm:p-8 rounded-3xl w-full max-w-4xl border border-white/4 overflow-x-auto shadow-xl">
                 <div className="min-w-[700px] min-h-[160px] flex justify-center items-center py-2">
                   <React.Suspense fallback={<div className="h-[160px] flex items-center justify-center text-xs text-gray-400 font-mono">Loading GitHub activity data...</div>}>
                     <GitHubCalendarLazy 
@@ -1699,13 +1699,13 @@ export default function Portfolio() {
             <div className="text-center space-y-3">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400 text-glow">[GET_IN_TOUCH]</span>
               <h2 className="text-4xl sm:text-5xl font-black tracking-tight font-outfit">Get In Touch</h2>
-              <div className="w-16 h-1.5 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
+              <div className="w-16 h-1.5 bg-linear-to-r from-indigo-500 to-cyan-500 rounded-full mx-auto"></div>
               <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto pt-2 leading-relaxed">
                 Have an interesting project concept or collaboration offer? Please contact me through the channels below.
               </p>
             </div>
 
-            <div className="cyber-card p-8 rounded-3xl max-w-2xl mx-auto border border-white/[0.04] shadow-xl">
+            <div className="cyber-card p-8 rounded-3xl max-w-2xl mx-auto border border-white/4 shadow-xl">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <a
                   href="mailto:reynald030685@gmail.com"
@@ -1760,30 +1760,30 @@ export default function Portfolio() {
         <>
           {/* Full-screen Backdrop Blur */}
           <div 
-            className="fixed inset-0 z-50 bg-[var(--background)]/80 backdrop-blur-xl transition-all duration-300 pointer-events-auto"
+            className="fixed inset-0 z-50 bg-(--background)/80 backdrop-blur-xl transition-all duration-300 pointer-events-auto"
             onClick={() => setSelectedProject(null)}
           />
           
           {/* Scrollable Modal Container wrapper */}
           <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-10 pointer-events-none">
-            <div className="cyber-card rounded-3xl max-w-4xl w-full border border-white/[0.08] shadow-2xl my-auto pointer-events-auto animate-slide-up">
+            <div className="cyber-card rounded-3xl max-w-4xl w-full border border-white/8 shadow-2xl my-auto pointer-events-auto animate-slide-up">
               {/* Modal Banner */}
-              <div className="relative h-48 sm:h-56 bg-gradient-to-br from-indigo-950 via-[#0d1326] to-[#030712] flex items-center justify-center border-b border-white/[0.08]">
+              <div className="relative h-48 sm:h-56 bg-linear-to-br from-indigo-950 via-[#0d1326] to-cyber-dark flex items-center justify-center border-b border-white/8">
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 w-10 h-10 bg-white/[0.05] hover:bg-white/[0.1] rounded-full flex items-center justify-center text-white border border-white/[0.08] transition-colors z-20 pointer-events-auto"
+                  className="absolute top-4 right-4 w-10 h-10 bg-white/5 hover:bg-white/10 rounded-full flex items-center justify-center text-white border border-white/8 transition-colors z-20 pointer-events-auto"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
-                <div className={`absolute inset-0 bg-gradient-to-tr ${selectedProject.color} opacity-20 filter blur-2xl`}></div>
+                <div className={`absolute inset-0 bg-linear-to-tr ${selectedProject.color} opacity-20 filter blur-2xl`}></div>
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-4xl sm:text-5xl text-white relative z-10 shadow-2xl">
                   <i className={selectedProject.image}></i>
                 </div>
                 
                 <div className="absolute bottom-4 left-6">
-                  <span className="px-4 py-1.5 bg-white/[0.05] border border-white/[0.08] text-indigo-300 rounded-full text-xs font-bold uppercase tracking-wider">
+                  <span className="px-4 py-1.5 bg-white/5 border border-white/8 text-indigo-300 rounded-full text-xs font-bold uppercase tracking-wider">
                     {selectedProject.category}
                   </span>
                 </div>
@@ -1798,13 +1798,13 @@ export default function Portfolio() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
                   {/* Left Column: Features */}
                   <div className="md:col-span-7 space-y-4">
-                    <h3 className="text-lg font-bold text-white font-outfit border-b border-white/[0.05] pb-2 flex items-center gap-2">
+                    <h3 className="text-lg font-bold text-white font-outfit border-b border-white/5 pb-2 flex items-center gap-2">
                       <span className="w-2.5 h-2.5 bg-indigo-500 rounded-full"></span> Key Features & Architecture
                     </h3>
                     <ul className="space-y-3">
                       {selectedProject.features.map((feature, index) => (
                         <li key={index} className="flex items-start text-xs sm:text-sm text-gray-300">
-                          <svg className="w-5 h-5 text-indigo-400 mr-2.5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-5 h-5 text-indigo-400 mr-2.5 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                           </svg>
                           <span>{feature}</span>
@@ -1816,12 +1816,12 @@ export default function Portfolio() {
                   {/* Right Column: Tech & Resources */}
                   <div className="md:col-span-5 space-y-6">
                     <div className="space-y-3">
-                      <h3 className="text-lg font-bold text-white font-outfit border-b border-white/[0.05] pb-2 flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-white font-outfit border-b border-white/5 pb-2 flex items-center gap-2">
                         <span className="w-2.5 h-2.5 bg-cyan-400 rounded-full"></span> Tech Stack
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {selectedProject.technologies.map((tech) => (
-                          <span key={tech} className="px-3 py-1.5 bg-white/[0.04] border border-white/[0.06] text-gray-300 rounded-lg text-xs font-semibold">
+                          <span key={tech} className="px-3 py-1.5 bg-white/4 border border-white/6 text-gray-300 rounded-lg text-xs font-semibold">
                             {tech}
                           </span>
                         ))}
@@ -1829,7 +1829,7 @@ export default function Portfolio() {
                     </div>
 
                     <div className="space-y-3">
-                      <h3 className="text-lg font-bold text-white font-outfit border-b border-white/[0.05] pb-2 flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-white font-outfit border-b border-white/5 pb-2 flex items-center gap-2">
                         <span className="w-2.5 h-2.5 bg-pink-500 rounded-full"></span> Project Links
                       </h3>
                       <div className="flex flex-col gap-2.5">
@@ -1838,7 +1838,7 @@ export default function Portfolio() {
                             href={selectedProject.github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-between p-3 bg-white/[0.02] border border-white/[0.05] hover:bg-white/[0.05] hover:border-white/10 rounded-xl text-xs font-bold text-gray-300 transition-colors pointer-events-auto"
+                            className="flex items-center justify-between p-3 bg-white/2 border border-white/5 hover:bg-white/5 hover:border-white/10 rounded-xl text-xs font-bold text-gray-300 transition-colors pointer-events-auto"
                           >
                             <span>GitHub Repository</span>
                             <i className="fab fa-github text-sm"></i>
@@ -1864,10 +1864,10 @@ export default function Portfolio() {
               </div>
 
               {/* Close Button in Footer */}
-              <div className="p-6 border-t border-white/[0.08] flex justify-end pointer-events-auto">
+              <div className="p-6 border-t border-white/8 flex justify-end pointer-events-auto">
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="px-6 py-2.5 bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.08] hover:border-gray-500 text-white rounded-xl text-xs font-bold transition-colors pointer-events-auto"
+                  className="px-6 py-2.5 bg-white/3 border border-white/8 hover:bg-white/8 hover:border-gray-500 text-white rounded-xl text-xs font-bold transition-colors pointer-events-auto"
                 >
                   Close Window
                 </button>
@@ -1906,7 +1906,7 @@ export default function Portfolio() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.08] bg-[var(--background)] text-[var(--foreground)] py-12 px-6 relative z-10">
+      <footer className="border-t border-white/8 bg-(--background) text-(--foreground) py-12 px-6 relative z-10">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
             <p className="text-base font-bold font-outfit">

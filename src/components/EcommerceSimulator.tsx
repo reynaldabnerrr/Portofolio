@@ -164,7 +164,7 @@ export default function EcommerceSimulator({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Product Selection Grid */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex justify-between items-center pb-2 border-b border-white/[0.06]">
+            <div className="flex justify-between items-center pb-2 border-b border-white/6">
               <h3 className="font-bold text-white text-base font-outfit">Available Digital Services</h3>
               <span className="text-[10px] text-gray-400 font-mono">Select item to test</span>
             </div>
@@ -173,7 +173,7 @@ export default function EcommerceSimulator({
               {productsList.map((prod) => (
                 <div
                   key={prod.id}
-                  className="cyber-card p-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] hover:border-indigo-500/30 transition-all duration-300 flex items-center justify-between group"
+                  className="cyber-card p-4 rounded-2xl border border-white/6 bg-white/2 hover:border-indigo-500/30 transition-all duration-300 flex items-center justify-between group"
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-2xl p-2 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform">
@@ -192,7 +192,7 @@ export default function EcommerceSimulator({
                   <button
                     type="button"
                     onClick={() => handleAddToCart(prod)}
-                    className="px-3.5 py-2 bg-indigo-600/20 border border-indigo-500/30 hover:bg-indigo-600 rounded-xl text-xs font-bold text-indigo-300 hover:text-white transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="px-3.5 py-2 bg-indigo-600/20 border border-indigo-500/30 hover:bg-indigo-600 rounded-xl text-xs font-bold text-indigo-300 hover:text-white transition-all duration-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     + Cart
                   </button>
@@ -210,16 +210,16 @@ export default function EcommerceSimulator({
 
           {/* Right Column: Simulated Checkout Viewport */}
           <div className="lg:col-span-7">
-            <div className="mock-window p-6 relative min-h-[400px] border border-white/[0.08] shadow-[0_0_50px_rgba(99,102,241,0.12)] flex flex-col justify-between">
+            <div className="mock-window p-6 relative min-h-[400px] border border-white/8 shadow-[0_0_50px_rgba(99,102,241,0.12)] flex flex-col justify-between">
               {/* Window Bar Header */}
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-4 mb-4">
+              <div className="flex items-center justify-between border-b border-white/6 pb-4 mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-500"></div>
                   <div className="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
                   <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
                   <span className="text-gray-400 text-[10px] ml-2 font-mono">checkout-gateway.test</span>
                 </div>
-                <span className="text-[9px] text-gray-400 bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 rounded uppercase font-semibold font-mono">
+                <span className="text-[9px] text-gray-400 bg-white/4 border border-white/8 px-2.5 py-0.5 rounded-sm uppercase font-semibold font-mono">
                   Step: {simStep.toUpperCase()}
                 </span>
               </div>
@@ -242,7 +242,7 @@ export default function EcommerceSimulator({
                         {simCart.map((item) => (
                           <div
                             key={item.id}
-                            className="flex items-center justify-between p-2.5 bg-white/[0.02] border border-white/[0.05] rounded-xl text-xs"
+                            className="flex items-center justify-between p-2.5 bg-white/2 border border-white/5 rounded-xl text-xs"
                           >
                             <div className="flex items-center gap-3">
                               <span className="text-xl">{item.image}</span>
@@ -257,7 +257,7 @@ export default function EcommerceSimulator({
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQuantity(item.id, -1)}
-                                className="w-5 h-5 bg-white/5 border border-white/10 rounded flex items-center justify-center font-bold text-gray-300 hover:bg-white/10"
+                                className="w-5 h-5 bg-white/5 border border-white/10 rounded-sm flex items-center justify-center font-bold text-gray-300 hover:bg-white/10"
                                 aria-label={`Decrease quantity of ${item.name}`}
                               >
                                 -
@@ -266,7 +266,7 @@ export default function EcommerceSimulator({
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQuantity(item.id, 1)}
-                                className="w-5 h-5 bg-white/5 border border-white/10 rounded flex items-center justify-center font-bold text-gray-300 hover:bg-white/10"
+                                className="w-5 h-5 bg-white/5 border border-white/10 rounded-sm flex items-center justify-center font-bold text-gray-300 hover:bg-white/10"
                                 aria-label={`Increase quantity of ${item.name}`}
                               >
                                 +
@@ -278,7 +278,7 @@ export default function EcommerceSimulator({
                     )}
                   </div>
 
-                  <div className="border-t border-white/[0.06] pt-4 mt-4 space-y-3">
+                  <div className="border-t border-white/6 pt-4 mt-4 space-y-3">
                     <div className="flex justify-between items-center text-xs font-bold text-white">
                       <span>Subtotal:</span>
                       <span>Rp {calculateSubtotal().toLocaleString("id-ID")}</span>
@@ -289,7 +289,7 @@ export default function EcommerceSimulator({
                       disabled={simCart.length === 0}
                       className={`w-full py-3 rounded-xl text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 ${
                         simCart.length > 0
-                          ? "bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-600/20 cursor-pointer"
+                          ? "bg-linear-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-600/20 cursor-pointer"
                           : "bg-white/5 border border-white/10 text-gray-500 cursor-not-allowed"
                       }`}
                     >
@@ -322,7 +322,7 @@ export default function EcommerceSimulator({
                           placeholder="Masukkan nama Anda (misal: Budi)…"
                           value={simName}
                           onChange={(e) => setSimName(e.target.value)}
-                          className="w-full bg-white/[0.03] border border-white/[0.08] text-white rounded-lg px-3 py-2.5 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors placeholder:text-gray-400"
+                          className="w-full bg-white/3 border border-white/8 text-white rounded-lg px-3 py-2.5 text-xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors placeholder:text-gray-400"
                         />
                       </div>
 
@@ -341,7 +341,7 @@ export default function EcommerceSimulator({
                           placeholder="misal: 08123456789…"
                           value={simPhone}
                           onChange={(e) => setSimPhone(e.target.value)}
-                          className="w-full bg-white/[0.03] border border-white/[0.08] text-white rounded-lg px-3 py-2.5 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors placeholder:text-gray-400"
+                          className="w-full bg-white/3 border border-white/8 text-white rounded-lg px-3 py-2.5 text-xs focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors placeholder:text-gray-400"
                         />
                       </div>
 
@@ -351,10 +351,10 @@ export default function EcommerceSimulator({
                           <button
                             type="button"
                             onClick={() => setSimPaymentMethod("qris")}
-                            className={`p-2.5 rounded-lg border text-left flex items-center justify-between text-[11px] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                            className={`p-2.5 rounded-lg border text-left flex items-center justify-between text-[11px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                               simPaymentMethod === "qris"
                                 ? "bg-indigo-600/10 border-indigo-500 text-indigo-300"
-                                : "bg-white/[0.02] border-white/[0.05] text-gray-400 hover:border-white/10"
+                                : "bg-white/2 border-white/5 text-gray-400 hover:border-white/10"
                             }`}
                           >
                             <span className="font-bold">QRIS (Automated)</span>
@@ -363,10 +363,10 @@ export default function EcommerceSimulator({
                           <button
                             type="button"
                             onClick={() => setSimPaymentMethod("va")}
-                            className={`p-2.5 rounded-lg border text-left flex items-center justify-between text-[11px] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                            className={`p-2.5 rounded-lg border text-left flex items-center justify-between text-[11px] focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                               simPaymentMethod === "va"
                                 ? "bg-indigo-600/10 border-indigo-500 text-indigo-300"
-                                : "bg-white/[0.02] border-white/[0.05] text-gray-400 hover:border-white/10"
+                                : "bg-white/2 border-white/5 text-gray-400 hover:border-white/10"
                             }`}
                           >
                             <span className="font-bold">Virtual Account</span>
@@ -377,7 +377,7 @@ export default function EcommerceSimulator({
                     </div>
                   </div>
 
-                  <div className="border-t border-white/[0.06] pt-4 mt-4 space-y-3">
+                  <div className="border-t border-white/6 pt-4 mt-4 space-y-3">
                     <div className="flex justify-between items-center text-xs font-bold text-white">
                       <span>Total Invoice:</span>
                       <span>Rp {calculateSubtotal().toLocaleString("id-ID")}</span>
@@ -386,7 +386,7 @@ export default function EcommerceSimulator({
                       <button
                         type="button"
                         onClick={() => setSimStep("cart")}
-                        className="w-1/3 py-2.5 bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] text-gray-300 font-bold rounded-xl text-xs transition-colors"
+                        className="w-1/3 py-2.5 bg-white/2 hover:bg-white/5 border border-white/8 text-gray-300 font-bold rounded-xl text-xs transition-colors"
                       >
                         Back
                       </button>
@@ -436,7 +436,7 @@ export default function EcommerceSimulator({
                             height={110}
                             loading="lazy"
                             decoding="async"
-                            className="w-28 h-28 border border-gray-300 rounded"
+                            className="w-28 h-28 border border-gray-300 rounded-sm"
                           />
                         </div>
                         <span className="text-[10px] text-gray-700 font-bold mt-2 font-mono">
@@ -444,15 +444,15 @@ export default function EcommerceSimulator({
                         </span>
                       </div>
                     ) : (
-                      <div className="p-4 bg-[#090d16] border border-white/[0.06] rounded-2xl flex flex-col items-stretch text-left w-full space-y-3 shadow-md">
-                        <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
+                      <div className="p-4 bg-[#090d16] border border-white/6 rounded-2xl flex flex-col items-stretch text-left w-full space-y-3 shadow-md">
+                        <div className="flex items-center justify-between border-b border-white/6 pb-2">
                           <span className="font-bold text-white text-xs">Simulated Virtual Account</span>
                           <span className="text-[10px] text-indigo-400 font-extrabold">BANK MANDIRI</span>
                         </div>
 
                         <div className="space-y-1.5">
                           <label className="text-[9px] text-gray-400 block font-semibold">VIRTUAL ACCOUNT NUMBER</label>
-                          <div className="flex items-center justify-between bg-white/[0.04] border border-white/[0.06] rounded-lg p-2.5">
+                          <div className="flex items-center justify-between bg-white/4 border border-white/6 rounded-lg p-2.5">
                             <span className="font-mono text-xs text-white tracking-widest font-bold">
                               88012{simPhone.replace(/\D/g, "").slice(-10).padStart(10, "0")}
                             </span>
@@ -464,7 +464,7 @@ export default function EcommerceSimulator({
                                 setSimSuccessToast("Virtual Account copied!");
                                 setTimeout(() => setSimSuccessToast(null), 2000);
                               }}
-                              className="text-[9px] font-bold text-indigo-400 hover:text-indigo-300 px-2 py-1 bg-indigo-500/10 rounded border border-indigo-500/20 transition-colors"
+                              className="text-[9px] font-bold text-indigo-400 hover:text-indigo-300 px-2 py-1 bg-indigo-500/10 rounded-sm border border-indigo-500/20 transition-colors"
                             >
                               Copy
                             </button>
@@ -506,7 +506,7 @@ export default function EcommerceSimulator({
                     <button
                       type="button"
                       onClick={() => setSimStep("checkout")}
-                      className="w-full py-2 bg-white/[0.01] hover:bg-white/[0.04] border border-white/[0.06] text-gray-400 hover:text-gray-200 rounded-xl text-[10px] transition-colors"
+                      className="w-full py-2 bg-white/1 hover:bg-white/4 border border-white/6 text-gray-400 hover:text-gray-200 rounded-xl text-[10px] transition-colors"
                     >
                       Cancel Payment
                     </button>
@@ -554,7 +554,7 @@ export default function EcommerceSimulator({
 
                     {/* WhatsApp Message Box */}
                     <div className="bg-[#0b141a] border border-[#202c33] rounded-2xl p-4 text-xs font-mono text-gray-200 relative shadow-2xl">
-                      <div className="absolute top-4 -left-2 w-0 h-0 border-t-[8px] border-t-transparent border-r-[10px] border-r-[#0b141a] border-b-[8px] border-b-transparent"></div>
+                      <div className="absolute top-4 -left-2 w-0 h-0 border-t-8 border-t-transparent border-r-10 border-r-[#0b141a] border-b-8 border-b-transparent"></div>
 
                       <div className="flex justify-between items-center text-[10px] text-green-400 font-bold mb-2">
                         <span>💬 Don Neto Store - INVOICE</span>
@@ -583,7 +583,7 @@ export default function EcommerceSimulator({
                         </ul>
                         <p className="pt-2 text-[10px] text-gray-400 font-medium">
                           Status:{" "}
-                          <span className="bg-green-500/10 text-green-400 px-1.5 py-0.5 rounded font-bold border border-green-500/20 uppercase text-[9px]">
+                          <span className="bg-green-500/10 text-green-400 px-1.5 py-0.5 rounded-sm font-bold border border-green-500/20 uppercase text-[9px]">
                             Paid via QRIS
                           </span>
                         </p>
@@ -602,7 +602,7 @@ export default function EcommerceSimulator({
                     <button
                       type="button"
                       onClick={handleResetSimulator}
-                      className="w-full sm:w-1/3 py-3 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] text-gray-300 font-bold rounded-xl text-xs transition-all duration-300 flex items-center justify-center gap-2"
+                      className="w-full sm:w-1/3 py-3 bg-white/3 hover:bg-white/6 border border-white/8 text-gray-300 font-bold rounded-xl text-xs transition-all duration-300 flex items-center justify-center gap-2"
                     >
                       <i className="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
                     </button>

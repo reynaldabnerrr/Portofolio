@@ -56,7 +56,7 @@ export default function ChatbotWidget({ isLightMode = false }: ChatbotWidgetProp
       {/* Chat Window Box */}
       {isChatbotOpen && (
         <div
-          className="cyber-card w-[320px] sm:w-[350px] h-[450px] rounded-3xl border border-white/[0.08] bg-[#0d141d]/90 overflow-hidden shadow-2xl flex flex-col justify-between mb-4 animate-slide-up"
+          className="cyber-card w-[320px] sm:w-[350px] h-[450px] rounded-3xl border border-white/8 bg-[#0d141d]/90 overflow-hidden shadow-2xl flex flex-col justify-between mb-4 animate-slide-up"
           role="dialog"
           aria-modal="true"
           aria-label="Reynald's virtual assistant chatbot"
@@ -112,7 +112,7 @@ export default function ChatbotWidget({ isLightMode = false }: ChatbotWidgetProp
           </div>
 
           {/* Quick Action Pills */}
-          <div className="px-4 py-2 bg-white/[0.01] border-t border-white/[0.04] flex flex-wrap gap-1.5">
+          <div className="px-4 py-2 bg-white/1 border-t border-white/4 flex flex-wrap gap-1.5">
             {[
               { label: "📁 View Projects", val: "Show Projects" },
               { label: "🛠️ Core Stack", val: "Check Core Stack" },
@@ -122,7 +122,7 @@ export default function ChatbotWidget({ isLightMode = false }: ChatbotWidgetProp
                 key={pIdx}
                 type="button"
                 onClick={() => handleChatbotSend(pill.val)}
-                className="px-2.5 py-1 bg-white/5 border border-white/10 hover:border-indigo-500/30 rounded-full text-[10px] text-gray-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="px-2.5 py-1 bg-white/5 border border-white/10 hover:border-indigo-500/30 rounded-full text-[10px] text-gray-300 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
               >
                 {pill.label}
               </button>
@@ -147,11 +147,11 @@ export default function ChatbotWidget({ isLightMode = false }: ChatbotWidgetProp
               value={chatbotInput}
               onChange={(e) => setChatbotInput(e.target.value)}
               placeholder="Type a message…"
-              className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-full px-4 py-2 text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 placeholder:text-gray-400"
+              className="flex-1 bg-white/4 border border-white/8 rounded-full px-4 py-2 text-xs text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 placeholder:text-gray-400"
             />
             <button
               type="submit"
-              className="w-8 h-8 rounded-full bg-[#00a884] hover:bg-[#008f72] flex items-center justify-center text-white text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="w-8 h-8 rounded-full bg-[#00a884] hover:bg-[#008f72] flex items-center justify-center text-white text-xs transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Send message to assistant"
             >
               <i className="fa-solid fa-paper-plane" aria-hidden="true"></i>
@@ -163,7 +163,7 @@ export default function ChatbotWidget({ isLightMode = false }: ChatbotWidgetProp
       {/* Floating Trigger icon */}
       <button
         onClick={() => setIsChatbotOpen(!isChatbotOpen)}
-        className="w-14 h-14 bg-green-600 hover:bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg hover:scale-110 active:scale-95 transition-all shadow-green-600/20 z-40 relative animate-bounce focus:outline-none focus-visible:ring-4 focus-visible:ring-green-400"
+        className="w-14 h-14 bg-green-600 hover:bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg hover:scale-110 active:scale-95 transition-all shadow-green-600/20 z-40 relative animate-bounce focus:outline-hidden focus-visible:ring-4 focus-visible:ring-green-400"
         aria-label={isChatbotOpen ? "Close virtual assistant chatbot" : "Open virtual assistant chatbot"}
       >
         {isChatbotOpen ? (
@@ -171,7 +171,7 @@ export default function ChatbotWidget({ isLightMode = false }: ChatbotWidgetProp
         ) : (
           <>
             <i className="fab fa-whatsapp" aria-hidden="true"></i>
-            <span className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-red-500 rounded-full border-2 border-[#030712] flex items-center justify-center text-[9px] font-bold text-white animate-pulse">
+            <span className="absolute -top-1 -right-1 w-4.5 h-4.5 bg-red-500 rounded-full border-2 border-cyber-dark flex items-center justify-center text-[9px] font-bold text-white animate-pulse">
               1
             </span>
           </>

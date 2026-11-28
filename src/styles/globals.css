@@ -1,32 +1,101 @@
-@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import '@fortawesome/fontawesome-free/css/all.min.css' layer(base);
 
-@font-face {
-  font-family: 'Font Awesome 6 Free';
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url("@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2") format("woff2"), url("@fortawesome/fontawesome-free/webfonts/fa-solid-900.ttf") format("truetype");
+@import 'tailwindcss' source('../');
+
+@plugin 'tailwindcss-animate';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card-bg, rgba(10, 15, 30, 0.55));
+  --color-card-foreground: var(--foreground);
+
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: #ffffff;
+
+  --color-muted: rgba(255, 255, 255, 0.05);
+  --color-muted-foreground: #9ca3af;
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: #ffffff;
+
+  --color-border: var(--card-border);
+
+  --color-cyber-cyan: #00f0ff;
+  --color-cyber-green: #00ff9d;
+  --color-cyber-purple: #7000ff;
+  --color-cyber-pink: #ff0055;
+  --color-cyber-dark: #030712;
+  --color-cyber-surface: #080d1a;
+
+  --font-outfit: Outfit, sans-serif;
+  --font-syne: Syne, sans-serif;
+  --font-sans: Plus Jakarta Sans, Inter, sans-serif;
+  --font-mono: JetBrains Mono, monospace;
 }
 
-@font-face {
-  font-family: 'Font Awesome 6 Brands';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2") format("woff2"), url("@fortawesome/fontawesome-free/webfonts/fa-brands-400.ttf") format("truetype");
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 }
 
-@font-face {
-  font-family: 'Font Awesome 6 Free';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2") format("woff2"), url("@fortawesome/fontawesome-free/webfonts/fa-regular-400.ttf") format("truetype");
-}
+@layer base {
+  @font-face {
+    font-family: 'Font Awesome 6 Free';
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src:
+      url('@fortawesome/fontawesome-free/webfonts/fa-solid-900.woff2')
+        format('woff2'),
+      url('@fortawesome/fontawesome-free/webfonts/fa-solid-900.ttf')
+        format('truetype');
+  }
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+  @font-face {
+    font-family: 'Font Awesome 6 Brands';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src:
+      url('@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2')
+        format('woff2'),
+      url('@fortawesome/fontawesome-free/webfonts/fa-brands-400.ttf')
+        format('truetype');
+  }
+
+  @font-face {
+    font-family: 'Font Awesome 6 Free';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src:
+      url('@fortawesome/fontawesome-free/webfonts/fa-regular-400.woff2')
+        format('woff2'),
+      url('@fortawesome/fontawesome-free/webfonts/fa-regular-400.ttf')
+        format('truetype');
+  }
+}
 
 :root {
   --background: #030712;
@@ -84,22 +153,22 @@
 .light .bg-white\/5 {
   background-color: rgba(15, 23, 42, 0.05);
 }
-.light .bg-white\/\[0\.02\] {
+.light .bg-white\/2 {
   background-color: rgba(15, 23, 42, 0.02);
 }
-.light .bg-white\/\[0\.04\] {
+.light .bg-white\/4 {
   background-color: rgba(15, 23, 42, 0.04);
 }
-.light .bg-white\/\[0\.03\] {
+.light .bg-white\/3 {
   background-color: rgba(15, 23, 42, 0.03);
 }
-.light .border-white\/\[0\.05\] {
+.light .border-white\/5 {
   border-color: rgba(15, 23, 42, 0.06);
 }
-.light .border-white\/\[0\.06\] {
+.light .border-white\/6 {
   border-color: rgba(15, 23, 42, 0.08);
 }
-.light .border-white\/\[0\.08\] {
+.light .border-white\/8 {
   border-color: rgba(15, 23, 42, 0.1);
 }
 .light .border-white\/10 {
@@ -110,13 +179,13 @@
 }
 
 /* Project Card Gradient Headers & Shadow Overlay */
-.light .bg-gradient-to-br.from-indigo-950.via-\[\#0a0f1d\].to-\[\#030712\] {
+.light .bg-linear-to-br.from-indigo-950.via-\[\#0a0f1d\].to-cyber-dark {
   background-image: linear-gradient(to bottom right, #e0e7ff, #f1f5f9, #e2e8f0) !important;
 }
-.light .bg-gradient-to-br.from-indigo-950.via-\[\#0d1326\].to-\[\#030712\] {
+.light .bg-linear-to-br.from-indigo-950.via-\[\#0d1326\].to-cyber-dark {
   background-image: linear-gradient(to bottom right, #e0e7ff, #f1f5f9, #e2e8f0) !important;
 }
-.light .bg-gradient-to-t.from-\[\#030712\] {
+.light .bg-linear-to-t.from-cyber-dark {
   background-image: linear-gradient(to top, #ffffff, transparent) !important;
 }
 
@@ -235,10 +304,10 @@
   border-bottom-color: rgba(15, 23, 42, 0.1) !important;
   box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08) !important;
 }
-.light .mobile-drawer-panel .border-white\/\[0\.06\] {
+.light .mobile-drawer-panel .border-white\/6 {
   border-color: rgba(15, 23, 42, 0.08) !important;
 }
-.light .mobile-drawer-panel .border-white\/\[0\.08\] {
+.light .mobile-drawer-panel .border-white\/8 {
   border-color: rgba(15, 23, 42, 0.1) !important;
 }
 .light .mobile-drawer-panel .text-gray-300 {
@@ -253,13 +322,13 @@
 .light .mobile-drawer-panel .hover\:text-white:hover {
   color: #0f172a !important;
 }
-.light .mobile-drawer-panel .hover\:bg-white\/\[0\.05\]:hover {
+.light .mobile-drawer-panel .hover\:bg-white\/5:hover {
   background-color: rgba(15, 23, 42, 0.06) !important;
 }
-.light .mobile-drawer-panel .bg-white\/\[0\.04\] {
+.light .mobile-drawer-panel .bg-white\/4 {
   background-color: rgba(15, 23, 42, 0.05) !important;
 }
-.light .mobile-drawer-panel .border-white\/\[0\.08\] {
+.light .mobile-drawer-panel .border-white\/8 {
   border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
@@ -278,7 +347,7 @@
   background: rgba(15, 23, 42, 0.04);
   color: #0f172a;
 }
-.light .text-transparent.bg-gradient-to-r.from-white {
+.light .text-transparent.bg-linear-to-r.from-white {
   background-image: linear-gradient(to right, #0f172a, #475569);
   -webkit-background-clip: text;
   background-clip: text;

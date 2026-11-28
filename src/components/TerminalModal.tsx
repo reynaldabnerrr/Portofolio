@@ -118,7 +118,7 @@ export default function TerminalModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label="Developer terminal console"
@@ -126,9 +126,9 @@ export default function TerminalModal({
         if (e.key === "Escape") onClose();
       }}
     >
-      <div className="cyber-card w-full max-w-2xl rounded-2xl border border-white/[0.08] bg-[#070c14]/90 overflow-hidden shadow-2xl flex flex-col h-[400px]">
+      <div className="cyber-card w-full max-w-2xl rounded-2xl border border-white/8 bg-[#070c14]/90 overflow-hidden shadow-2xl flex flex-col h-[400px]">
         {/* Terminal Title Bar */}
-        <div className="flex items-center justify-between bg-white/[0.02] border-b border-white/[0.06] px-4 py-3 select-none">
+        <div className="flex items-center justify-between bg-white/2 border-b border-white/6 px-4 py-3 select-none">
           <div className="flex items-center gap-2">
             <div
               className="w-2.5 h-2.5 rounded-full bg-red-500/80 cursor-pointer animate-pulse"
@@ -144,7 +144,7 @@ export default function TerminalModal({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-white text-xs font-bold font-mono px-2 py-0.5 rounded hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="text-gray-500 hover:text-white text-xs font-bold font-mono px-2 py-0.5 rounded-sm hover:bg-white/5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
             aria-label="Close terminal modal"
           >
             ESC
@@ -166,7 +166,7 @@ export default function TerminalModal({
         {/* Input Line Form */}
         <form
           onSubmit={handleTerminalSubmit}
-          className="bg-[#05080e]/60 border-t border-white/[0.05] p-3 flex items-center gap-2"
+          className="bg-[#05080e]/60 border-t border-white/5 p-3 flex items-center gap-2"
         >
           <label htmlFor="terminal-input" className="font-mono text-xs text-indigo-400 font-bold">
             guest@donneto:~$
@@ -182,7 +182,7 @@ export default function TerminalModal({
             value={terminalInput}
             onChange={(e) => setTerminalInput(e.target.value)}
             placeholder="Type 'help' and press Enter…"
-            className="flex-1 bg-transparent text-xs font-mono text-green-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 placeholder:text-gray-700"
+            className="flex-1 bg-transparent text-xs font-mono text-green-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 placeholder:text-gray-700"
           />
         </form>
       </div>
