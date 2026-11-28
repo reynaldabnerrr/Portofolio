@@ -10,8 +10,8 @@ interface Props {
 
 const { 
   title, 
-  description = "Reynald Abner Tananda - Full-Stack Software Engineer portfolio focusing on Web, Mobile, API, and Cloud Application Architecture.",
-  image = "/assets/profile.webp"
+  description = "Reynald Abner Tananda is an IT Business Analyst at Weaver APAC. Get to know his path from software engineering and teaching in Makassar to business analysis in Jakarta.",
+  image = "/assets/reynald-portrait.jpg"
 } = Astro.props;
 
 const siteUrl = "https://www.abner.my.id";
@@ -28,7 +28,7 @@ const jsonLd = {
       "alternateName": ["Reynald Abner", "Reynald Abner Tananda Portfolio"],
       "url": `${siteUrl}/`,
       "image": ogImageUrl,
-      "jobTitle": "Full-Stack Software Engineer & Mobile Developer",
+      "jobTitle": "IT Business Analyst",
       "email": "mailto:reynald030685@gmail.com",
       "sameAs": [
         "https://github.com/reynaldabnerrr",
@@ -37,7 +37,7 @@ const jsonLd = {
       ],
       "knowsAbout": [
         "Software Engineering",
-        "Full-Stack Web Development",
+        "Business Process Modeling", "CRM", "User Acceptance Testing",
         "Cyber Security",
         "React",
         "TypeScript",
@@ -55,30 +55,17 @@ const jsonLd = {
       "publisher": {
         "@id": `${siteUrl}/#person`
       },
-      "inLanguage": ["id", "en"]
+      "inLanguage": "en"
     }
   ]
 };
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script is:inline>
-      (function() {
-        try {
-          var saved = localStorage.getItem('theme');
-          if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-            document.documentElement.classList.add('light');
-          } else {
-            document.documentElement.classList.remove('light');
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     
     <!-- Canonical URL -->
@@ -92,9 +79,8 @@ const jsonLd = {
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content="Reynald Abner Tananda" />
-    <meta name="keywords" content="Reynald Abner Tananda, Reynald Abner, Full-Stack Software Engineer, Cyber Security Specialist, Web Developer Indonesia, React Developer, Astro Developer, Software Engineer Portfolio, Cybersecurity, Web Development" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#030712" />
+    <meta name="theme-color" content="#f8f9fb" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -103,7 +89,7 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale" content="en_US" />
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -118,13 +104,8 @@ const jsonLd = {
     <!-- Security & Referrer Policy -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <!-- Google Fonts Load -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@700;800&display=swap" />
-    
   </head>
-  <body class="bg-cyber-dark text-gray-100 selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen relative overflow-x-hidden">
+  <body>
     <slot />
     <Analytics />
     <SpeedInsights />
