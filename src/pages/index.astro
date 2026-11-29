@@ -70,8 +70,11 @@ const awards = [
     <a href="#awards">Awards</a>
     <a href="#background">Education</a>
   </nav>
-  <a class="cv" href="/assets/reynald-abner-tananda-cv.pdf" download>
-    <span class="download-word">Download </span>CV <span aria-hidden="true">↓</span>
+  <a class="cv" href="/assets/reynald-abner-tananda-cv.pdf" download aria-label="Download CV">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+    </svg>
+    <span><span class="download-word">Download </span>CV</span>
   </a>
 </header>
 <main>
@@ -159,7 +162,6 @@ const awards = [
       <a href="https://github.com/reynaldabnerrr" aria-label="GitHub" title="GitHub"><img src={githubIcon} alt="" width="24" height="24" /></a>
     </nav>
   </div>
-  <a class="return-link" href="#about">Back to top ↑</a>
 </footer>
 <script>
   const sectionLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.mast nav a'));

@@ -35,7 +35,7 @@ html { scroll-padding-top: 90px; }
   text-decoration: none;
 }
 .mast nav a:hover, .mast nav a:focus-visible, .mast nav a[aria-current] { background: #353535; color: var(--silver); }
-.mast .cv { gap: 4px; background: var(--silver); color: var(--ink); font-weight: 650; font-size: 14px; }
+.mast .cv { gap: 8px; background: var(--silver); color: var(--ink); font-weight: 650; font-size: 14px; }
 .mast .cv:hover { background: white; }
 @media (max-width: 550px) {
   .mast { gap: 2px; padding-left: 10px; }
@@ -99,7 +99,7 @@ summary::-webkit-details-marker{display:none}
 details[open]{background:#202020}.job{padding:0 16px 22px 8px}.job h3{font-size:16px}.job p{margin:7px 0 0}
 .study h3{font:clamp(24px,3vw,42px)/1.15 Georgia,serif}
 .contact {
-  padding: 20px 6vw 8px;
+  padding: 20px 6vw;
   background: var(--ink);
   color: var(--paper);
 }
@@ -120,7 +120,6 @@ details[open]{background:#202020}.job{padding:0 16px 22px 8px}.job h3{font-size:
 .contact-links a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; padding: 0; border: 1px solid #858585; }
 .contact-links img { object-fit: contain; }
 .contact-links a:is(:hover, :focus-visible) { background: var(--paper); border-color: var(--ink); }
-.return-link { display: block; width: fit-content; margin: 4px 0 0 auto; padding: 8px 0; font-size: 13px; }
 @media (max-width: 680px) {
   .contact-card { grid-template-columns: 1fr; }
   .contact-links { border-left: 0; border-top: 1px dashed #858585; gap: 8px; }
