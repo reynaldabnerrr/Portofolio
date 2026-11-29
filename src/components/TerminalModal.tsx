@@ -61,7 +61,7 @@ export default function TerminalModal({
           "  3. Topcell CRM (Laravel enterprise portal)",
           "  4. ANTEKHUB (Flutter student networking)",
           "  5. Jokka Web (Next.js culture explorer)",
-          "  6. Topcell Company Profile (Next.js responsive landing page)"
+          "  6. Topcell Company Profile (Astro responsive landing page)"
         );
         break;
       case "skills":

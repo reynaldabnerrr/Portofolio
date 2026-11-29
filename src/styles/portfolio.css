@@ -184,6 +184,9 @@ details[open]{background:#202020}.job{padding:0 16px 22px 8px}.job h3{font-size:
   line-height: 1.6;
 }
 .project a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
   width: fit-content;
   font-size: 14px;
   font-weight: 600;

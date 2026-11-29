@@ -33,14 +33,14 @@ const projects = [
     name: 'Topcell Company Profile',
     context: 'Corporate website',
     detail: 'Visitors can explore Topcell’s services and browse its portfolio on desktop or mobile.',
-    stack: 'Next.js · TypeScript · Tailwind CSS',
+    stack: 'Astro · TypeScript · Tailwind CSS',
     link: { label: 'Visit Topcell', url: 'https://topcell.topgroup.asia/' },
   },
   {
     name: 'Clean Plate Lab',
     context: 'High-protein catering in Makassar',
     detail: 'Customers can browse the weekly menu, check the nutrition breakdown for each meal, and choose a daily protein target. Companies can estimate catering costs for their teams.',
-    stack: 'React · TypeScript · Vite',
+    stack: 'React · TypeScript · Supabase',
     link: { label: 'Explore Clean Plate Lab', url: 'https://www.cleanplatelab.online/' },
   },
   {
@@ -88,7 +88,7 @@ const awards = [
       <h1 id="name"><span>Reynald</span> <span>Abner</span> <i>Tananda.</i></h1>
       <p class="role">IT Business Analyst at Weaver APAC</p>
       <p class="personal-intro">I started out writing code. These days, I spend more time asking people how they work.</p>
-      <a class="story-link" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+      <a class="story-link" href="#projects">Explore my work <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></span></a>
     </div>
     <button class="portrait-toggle" type="button" aria-pressed="false" hidden>Colour portrait</button>
   </section>
@@ -108,7 +108,10 @@ const awards = [
           <h3>{project.name}</h3>
           <p>{project.detail}</p>
           <p class="period">{project.stack}</p>
-          <a href={project.link.url}>{project.link.label} <span aria-hidden="true">↗</span></a>
+          <a href={project.link.url}><span>{project.link.label}</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-7M15 3h6v6m0-6L10 14" />
+            </svg></a>
         </article>
       ))}
     </div>
