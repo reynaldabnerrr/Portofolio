@@ -2,13 +2,56 @@
 import Layout from '../layouts/Layout.astro';
 import '../styles/portfolio.css';
 
+import emailIcon from '@fortawesome/fontawesome-free/svgs/regular/envelope.svg?url';
+import linkedinIcon from '@fortawesome/fontawesome-free/svgs/brands/linkedin-in.svg?url';
+import githubIcon from '@fortawesome/fontawesome-free/svgs/brands/github.svg?url';
+
 const work = [
-  { company: 'Weaver APAC', role: 'IT Business Analyst', period: 'Nov 2026 — Present', detail: 'At Weaver APAC, an IT consulting firm, I sit with the people defining requirements. We trace how requests move between teams, and I turn their approval rules into forms they can test.' },
-  { company: 'Agung Sedayu Group', role: 'IT Product Intern', period: 'Aug — Nov 2026', detail: 'This was my first product role. I worked with business users to define requirements for three CRM modules, then coordinated testing with the people who would use them.' },
-  { company: 'Independent clients', role: 'Freelance Software Engineer', period: 'May 2026 — Present', detail: 'Freelancing put me directly across the table from clients. I ask how their business works, agree on what to build, and stay involved through implementation and testing.' },
-  { company: 'Universitas Hasanuddin', role: 'Teaching Assistant · Mobile App Programming', period: 'Aug — Dec 2025', detail: 'I mentored undergraduates in Flutter, helped them debug their code, and supported the lecturer during practical sessions.' },
-  { company: 'RS Universitas Hasanuddin', role: 'Software Engineering Intern', period: 'May — Sep 2025', detail: 'I began my professional engineering experience as a backend intern, working with Laravel, MySQL, and REST APIs.' },
+  { company: 'Weaver APAC', role: 'IT Business Analyst', period: 'Nov 2026 — Present', detail: 'As an IT consultant, I work with clients to understand the business problems they need to solve. I build solutions in Weaver Ecology 10 around their processes and test them with the people who use them.' },
+  { company: 'Agung Sedayu Group', role: 'IT Product Intern', period: 'Aug — Nov 2026', detail: 'I worked with business users to define requirements for three CRM modules and coordinated user acceptance testing with the teams that would use them.' },
+  { company: 'Independent clients', role: 'Freelance Software Engineer', period: 'May 2026 — Present', detail: 'I work directly with clients to define the scope of their software projects and stay involved through implementation and testing.' },
+  { company: 'Universitas Hasanuddin', role: 'Teaching Assistant · Mobile App Programming', period: 'Aug — Dec 2025', detail: 'I guided undergraduate Flutter labs, helped students debug their apps, and evaluated weekly assignments.' },
+  { company: 'RS Universitas Hasanuddin', role: 'Software Engineering Intern', period: 'May — Sep 2025', detail: 'I built and tested Laravel REST APIs for the radiology e-logbook, worked with MySQL, and implemented authentication and role-based access.' },
 ];
+
+const projects = [
+  {
+    name: 'Radiology E-Logbook',
+    context: 'Universitas Hasanuddin',
+    detail: 'Radiology residents log clinical procedures and track curriculum milestones. Supervisors review entries and give feedback. I worked on the backend APIs and access controls during my hospital internship.',
+    stack: 'Laravel · MySQL · REST APIs',
+    link: { label: 'Visit e-logbook', url: 'https://radiologiunhas.cloud/' },
+  },
+  {
+    name: 'Topcell CRM',
+    context: 'Customer follow-up',
+    detail: 'Topcell’s CRM tracks customer follow-ups after one day, seven days, and one month. It integrates with Qontak for WhatsApp templates and gives sales and aftercare teams different access permissions.',
+    stack: 'Laravel · MySQL · Qontak API',
+    link: { label: 'View CRM repository', url: 'https://github.com/reynaldabnerrr/CRM_TOPCELL' },
+  },
+  {
+    name: 'Topcell Company Profile',
+    context: 'Corporate website',
+    detail: 'Visitors can explore Topcell’s services and browse its portfolio on desktop or mobile.',
+    stack: 'Next.js · TypeScript · Tailwind CSS',
+    link: { label: 'Visit Topcell', url: 'https://topcell.topgroup.asia/' },
+  },
+  {
+    name: 'Clean Plate Lab',
+    context: 'High-protein catering in Makassar',
+    detail: 'Customers can browse the weekly menu, check the nutrition breakdown for each meal, and choose a daily protein target. Companies can estimate catering costs for their teams.',
+    stack: 'React · TypeScript · Vite',
+    link: { label: 'Explore Clean Plate Lab', url: 'https://www.cleanplatelab.online/' },
+  },
+  {
+    name: 'ANTEKHUB',
+    context: 'Alumni and student networking',
+    detail: 'I developed the Flutter frontend for an app where alumni and students can browse member directories, find jobs, and access mentorship opportunities. I connected those screens to the backend APIs.',
+    stack: 'Flutter · Dart · REST APIs',
+    link: { label: 'View ANTEKHUB repository', url: 'https://github.com/reynaldabnerrr/AntekHub' },
+  },
+];
+
 const awards = [
   { name: 'Interfest CTF', result: 'Top 6', date: 'Dec 2024' },
   { name: 'Cyber Jawara International', result: 'Top 11', date: 'Oct 2024' },
@@ -20,7 +63,16 @@ const awards = [
 <a class="skip" href="#about">Skip to introduction</a>
 <header class="mast">
   <a class="mark" href="#about" aria-label="Reynald Abner Tananda, home">RAT<span aria-hidden="true">.</span></a>
-  <nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#background">Background</a><a class="cv" href="/assets/reynald-abner-tananda-cv.pdf" download>CV ↓</a></nav>
+  <button class="menu-toggle" type="button" aria-controls="section-menu" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+  <nav id="section-menu" aria-label="Main navigation">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#awards">Awards</a>
+    <a href="#background">Education</a>
+  </nav>
+  <a class="cv" href="/assets/reynald-abner-tananda-cv.pdf" download>
+    <span class="download-word">Download </span>CV <span aria-hidden="true">↓</span>
+  </a>
 </header>
 <main>
   <section class="cover" id="about" aria-labelledby="name">
@@ -33,11 +85,31 @@ const awards = [
       <h1 id="name"><span>Reynald</span> <span>Abner</span> <i>Tananda.</i></h1>
       <p class="role">IT Business Analyst at Weaver APAC</p>
       <p class="personal-intro">I started out writing software. These days, I spend more time asking people how they work.</p>
-      <a class="story-link" href="#story">Meet Reynald <span aria-hidden="true">↓</span></a>
+      <a class="story-link" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
     </div>
     <button class="portrait-toggle" type="button" aria-pressed="false" hidden>Colour portrait</button>
   </section>
-  <section class="story inset" id="story"><h2>About me</h2><div><p class="lead">In Makassar, I split my time between the computer lab and the classroom.</p><p>With my digital forensics teammates, I pieced together evidence during competitions. As a teaching assistant, I sat with students as they debugged their first mobile apps. Today, my work in Jakarta often starts with a similar conversation: show me what you tried and where you got stuck.</p></div></section>
+  <section class="story inset" id="story">
+    <h2>About me</h2>
+    <div>
+      <p class="lead">I started my career as a developer. Today, I work with business and engineering teams to decide what to build.</p>
+      <p>I spend time with the people who use the software to understand what they need and why. My development background helps me talk through the options with engineers and explain the trade-offs in terms that matter to the business.</p>
+    </div>
+  </section>
+  <section class="projects inset" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Selected projects</h2>
+    <div>
+      {projects.map(project => (
+        <article class="project">
+          <p class="period">{project.context}</p>
+          <h3>{project.name}</h3>
+          <p>{project.detail}</p>
+          <p class="period">{project.stack}</p>
+          <a href={project.link.url}>{project.link.label} <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
   <section class="career inset" id="experience"><h2>Experience</h2>
     <div class="roles">{work.map((job,i)=><details name="career" open={i===0}><summary><span class="period">{job.period}</span><strong>{job.role}</strong><span class="employer">{job.company}</span><span class="sign" aria-hidden="true"></span></summary><div class="job"><p>{job.detail}</p></div></details>)}</div>
   </section>
@@ -47,11 +119,11 @@ const awards = [
       <div class="highlights">
         <details>
           <summary><span class="award-heading">Pragyan CTF 2025</span><strong>1st place</strong><span>Student category</span><span class="sign" aria-hidden="true"></span></summary>
-          <p>In February 2025, I placed first in the student category at Pragyan’s international capture-the-flag competition, organized by NIT Trichy in India.</p>
+          <p>International capture-the-flag competition hosted by NIT Trichy, India, in February 2025.</p>
         </details>
         <details>
           <summary><span class="award-heading">GEMASTIK Cyber Security</span><strong>2 national finals</strong><span>2024 &amp; 2025</span><span class="sign" aria-hidden="true"></span></summary>
-          <p>I reached the national final of GEMASTIK XVII in September 2024 and returned for GEMASTIK XVIII in October 2025. My focus in cybersecurity competitions was digital forensics.</p>
+          <p>National finalist at GEMASTIK XVII in September 2024 and GEMASTIK XVIII in October 2025. I focused on digital forensics.</p>
         </details>
       </div>
       <ul>{awards.map(award => (
@@ -59,13 +131,92 @@ const awards = [
     ))}</ul>
     </div>
   </section>
-  <section class="study inset" id="background"><h2>Background</h2><div><h3>Universitas Hasanuddin</h3><p>Computer Science · 2022–2026 · GPA 3.80/4.00</p><p>As Head of Digital Forensics at ICC UH, I led workshops for more than 30 members.</p></div></section>
+  <section class="study inset" id="background">
+    <h2>Education &amp; campus roles</h2>
+    <div>
+      <h3 class="university"><img src="/assets/unhas.png" alt="" width="30" height="36" loading="lazy" /> Universitas Hasanuddin</h3>
+      <p>Computer Science · 2022–2026 · GPA 3.80/4.00</p>
+      <p><strong>Teaching Assistant, Mobile App Programming</strong> (Aug–Dec 2025)<br />
+        I guided undergraduate Flutter labs, helped students debug their apps, and graded weekly assignments.</p>
+      <p><strong>Head of Digital Forensics, ICC UH</strong> (Jan–Jun 2025)<br />
+        I led workshops for more than 30 club members on disk forensics, memory analysis, and open-source intelligence. I also represented the club in capture-the-flag competitions.</p>
+      <p><strong>Mobile App Development Coordinator, Coder Institute</strong> (Mar 2024–Feb 2025)<br />
+        I designed the mobile development curriculum and mentored members as they built and presented their own apps.</p>
+      <p><strong>Technical Core Team Member, Google Developer Student Clubs</strong> (Sep 2023–Oct 2024)<br />
+        I prepared and taught technical sessions on Flutter and helped members connect their apps to APIs.</p>
+    </div>
+  </section>
 </main>
-<footer><a href="mailto:reynald030685@gmail.com">Email Reynald ↗</a><nav aria-label="Social profiles"><a href="https://www.linkedin.com/in/reynald-abner-tananda-a060b4227/">LinkedIn ↗</a><a href="https://github.com/reynaldabnerrr">GitHub ↗</a></nav></footer>
+<footer class="contact">
+  <div class="contact-card">
+    <div class="contact-identity">
+      <h2>Reynald Abner <i>Tananda.</i></h2>
+      <p>IT Business Analyst · Jakarta</p>
+    </div>
+    <nav class="contact-links" aria-label="Contact and social profiles">
+      <a href="mailto:reynald030685@gmail.com" aria-label="Email Reynald" title="Email Reynald"><img src={emailIcon} alt="" width="24" height="24" /></a>
+      <a href="https://www.linkedin.com/in/reynald-abner-tananda-a060b4227/" aria-label="LinkedIn" title="LinkedIn"><img src={linkedinIcon} alt="" width="24" height="24" /></a>
+      <a href="https://github.com/reynaldabnerrr" aria-label="GitHub" title="GitHub"><img src={githubIcon} alt="" width="24" height="24" /></a>
+    </nav>
+  </div>
+  <a class="return-link" href="#about">Back to top ↑</a>
+</footer>
 <script>
+  const sectionLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.mast nav a'));
+  const destinations = sectionLinks.map(link => document.querySelector<HTMLElement>(link.hash)!);
+  const mast = document.querySelector<HTMLElement>('.mast')!;
+  const menu = mast.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  mast.classList.add('menu-ready');
+  function closeMenu() { menu.setAttribute('aria-expanded', 'false'); }
+  menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && (!mast.contains(event.target) || event.target.closest('a'))) closeMenu();
+  });
+  mast.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menu.focus();
+    }
+  });
+  mast.addEventListener('focusout', event => {
+    if (!mast.contains(event.relatedTarget as Node | null)) closeMenu();
+  });
+  function updateNavigation() {
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 2;
+    const scrollRange = document.documentElement.scrollHeight - innerHeight;
+    const progress = scrollRange > 0 ? Math.min(1, Math.max(0, scrollY / scrollRange)) : 0;
+    mast.style.setProperty('--reading-progress', String(progress));
+    sectionLinks.forEach((link, index) => {
+      const bounds = destinations[index].getBoundingClientRect();
+      if (bounds.top <= offset && bounds.bottom > offset) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  window.addEventListener('resize', updateNavigation);
+  updateNavigation();
+
   const art = document.querySelector<HTMLElement>('.art')!;
   const toggle = document.querySelector<HTMLButtonElement>('.portrait-toggle')!;
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if ('IntersectionObserver' in window && motion.matches) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('scroll-arrival');
+        reveal.unobserve(entry.target);
+      }
+    }, { rootMargin: "48px 0px" });
+    const revealTargets = [
+      '.inset > h2', '.story p', '.project', '.roles > details',
+      '.highlights > details', '.awards li', '.study h3', '.study p', '.contact-card',
+    ];
+    document.querySelectorAll<HTMLElement>(revealTargets.join(',')).forEach(element => {
+      reveal.observe(element);
+    });
+  }
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
     const colour = art.classList.toggle('colour');

@@ -10,8 +10,8 @@ interface Props {
 
 const { 
   title, 
-  description = "Reynald Abner Tananda is an IT Business Analyst at Weaver APAC. Get to know his path from software engineering and teaching in Makassar to business analysis in Jakarta.",
-  image = "/assets/reynald-portrait.jpg"
+  description = "Reynald Abner Tananda is an IT Business Analyst at Weaver APAC. Explore his work in business workflows, CRM, and software engineering, including a radiology e-logbook and a Flutter networking app.",
+  image = "/assets/portfolio-share.jpg"
 } = Astro.props;
 
 const siteUrl = "https://www.abner.my.id";
@@ -27,7 +27,7 @@ const jsonLd = {
       "name": "Reynald Abner Tananda",
       "alternateName": ["Reynald Abner", "Reynald Abner Tananda Portfolio"],
       "url": `${siteUrl}/`,
-      "image": ogImageUrl,
+      "image": new URL("/assets/reynald-portrait.jpg", siteUrl).href,
       "jobTitle": "IT Business Analyst",
       "email": "mailto:reynald030685@gmail.com",
       "sameAs": [
@@ -89,6 +89,7 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="Reynald Abner Tananda, IT Business Analyst" />
     <meta property="og:locale" content="en_US" />
     
     <!-- Twitter -->
@@ -96,6 +97,7 @@ const jsonLd = {
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
+    <meta name="twitter:image:alt" content="Reynald Abner Tananda, IT Business Analyst" />
     <meta property="twitter:image" content={ogImageUrl} />
 
     <!-- JSON-LD Structured Data -->
